@@ -4,6 +4,6 @@ This repository contains a data pipeline for creating TEI XML manuscript records
 
 - Overview of the Data Pipeline
 - [Post-Processing Drafted Manuscripts](https://github.com/srophe/wright-catalogue/wiki/Post-Processing-Drafted-Manuscript-Records)
-- Collating Manuscript Parts
+- [Nesting Manuscript Part Records into a Composite File](https://github.com/srophe/wright-catalogue/wiki/Nesting-Manuscript-Part-Records-into-a-Composite-File)
 - Updating `xml:id`s in Manuscript Records
 
