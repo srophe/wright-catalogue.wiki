@@ -69,7 +69,7 @@ In addition to script errors, it may be the case that validation errors remain a
 
 After the post-processing script has successfully executed and validation errors have been corrected, the manuscript records are ready for editing. 
 
-1. Manuscript part records are currently split off for separate processing (cf. the page for processing ms parts). At present these are stored in `/data/4_to_be_checked/need-ms-parts/`
+1. Manuscript part records are currently split off for separate processing (cf. [Nesting Manuscript Part Records into a Composite File](https://github.com/srophe/wright-catalogue/wiki/Nesting-Manuscript-Part-Records-into-a-Composite-File)). At present these are stored in `/data/4_to_be_checked/need-ms-parts/`
 2. Full manuscript records can be moved to `/data/5_finalized`
 3. Assign editors using the [Wright Decoder](https://docs.google.com/spreadsheets/d/183Sm8nyRtlE2Ucl5JyLg4_RvXSgTF-xB0ceacj2n3BY/edit?pli=1#gid=0) who will edit the records
     - Note: for ease of access, manuscripts which are ready to edit may be copied into a Box or Dropbox folder, edited there, and copied back to the GitHub directory. Provided the files in GitHub were not changed in any other way, replacing them with the edited files will generate a .diff report that may be used to verify the accuracy of the proofreader's edits.
