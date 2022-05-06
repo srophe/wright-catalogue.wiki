@@ -34,7 +34,36 @@ The process of merging edited manuscript part records into a composite file is a
     - xpath: `/config/manuscriptLevelMetadata/uriValue`. Contains the local name (numerical value only) of the URI for the composite ms record, e.g. "58".
     - The `/config/manuscriptLevelMetadata/country, settlement, repository, collection` should only rarely change.
     - xpath: `/config/manuscriptLevelMetadata/shelfMark`. Contains the shelf mark designation for the composite ms, e.g. "Add MS 12171".
-    - xpath: `/config/msPartFiles/fileName`. Add, edit, or delete these elements, each of which should have a text node corresponding to a file name of an ms part XML file. These files **must** be stored in the directory specified in `/config/manuscriptLevelMetadata/pathToMsPartsFolder`. These files should be in the order in which the tei:msPart elements should appear **even if that order differs from their numerical order or the order in which the files appear in Explorer/Finder**.
+
+Within the `/config/msPartFiles` element you can specify the TEI files or msPart elements to include in the composite file as ms parts. Each ms part is referenced in a `part` element within the `msPartFiles` node. These `part` elements should be in the order in which the composite file's `msPart` elements should appear&mdash;even if this order deviates from the order of the URI numbering system. Each part must have a `<fileName>` element that contains the file name, relative to the directory stored in the `/config/manuscriptLevelMetadata/patToMsPartsFolder` field. E.g., "1158.xml". If the whole file represents the manuscript part, the file name is sufficient.
+
+However, if the manuscript part is contained within an `msPart` in the file identified by the `fileName` field,use an `oldPartId` element within the same `part` which references the `@xml:id` attribute of an `msPart` element within the file specified in the `//fileName` node. Example:
+
+```
+<part>
+  <fileName>1158.xml</fileName>
+  <oldPartId>Part4</oldPartId>
+</part>
+```
+
+This example would create a part based on the data contained in and associated with (e.g., taxonomy values) the ms part in 1158.xml corresponding to `//msPart[@xml:id = "Part4"]`.
+
+To create a nested msPart within another msPart, simply create a `<part>` node within a `<part>` node and specify the `fileName` and optional `oldPartId` for the data you wish to nest as an msPart.
+
+```
+<part>
+  <fileName>1158.xml</fileName>
+  <oldPartId>Part4</oldPartId>
+  <part>
+    <fileName>1159.xml</fileName>
+  </part>
+</part>
+```
+
+Finally, since the first part, according to the new order, could be a fragment rather than a full TEI record (i.e., when the first part is pulled from an `msPart` element within another file, rather than the whole file), the `/config/compositeMsFile` element allows you to specify a full TEI record to use as the template. Note that the contributor information such as `editor[@role="creator"]` and `respStmt` elements will be included from this template record, so ensure that it does not contain extraneous data.
+
+This system of declaring ms part sources should cover all permutations needed for creating composite manuscript files from component parts.
+
 2. (Optional): In the file `/parameters/config.xml` you can change the `/config/pathToIndexOfIdsToUpdate` value to a directory where you want to store the index of updated xml:id attributes. These indices are used to propagate changed xml:ids to other data which reference them. This parameter should be changed only rarely and with caution.
 3. Open BaseX and set the global option to preserve whitespace: `set chop false`
 4. In BaseX, open `/drivers/msParts-merge.xq` and execute
